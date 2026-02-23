@@ -1,7 +1,9 @@
 import Component from "@glimmer/component";
-import { tracked } from "@glimmer/tracking";
 import { service } from "@ember/service";
-import { on } from "@ember/modifier";
+import TwPlayerStatus from "./tw-player-status";
+import TwSectorView from "./tw-sector-view";
+import TwShipStatus from "./tw-ship-status";
+import TwPortPanel from "./tw-port-panel";
 
 export default class TwGameLayout extends Component {
   @service tradewars;
@@ -10,46 +12,50 @@ export default class TwGameLayout extends Component {
     return this.tradewars.player;
   }
 
+  get sector() {
+    return this.tradewars.sector;
+  }
+
+  get port() {
+    return this.tradewars.port;
+  }
+
+  get ship() {
+    return this.tradewars.ship;
+  }
+
+  get error() {
+    return this.tradewars.error;
+  }
+
   <template>
     <div class="tw-game-layout">
-      <div class="tw-header">
-        <h1 class="tw-title">TradeWars</h1>
-        {{#if this.player}}
-          <div class="tw-status-bar">
-            <span class="tw-status-item">
-              <span class="tw-label">Credits:</span>
-              <span class="tw-value">{{this.player.credits}}</span>
-            </span>
-            <span class="tw-status-item">
-              <span class="tw-label">Sector:</span>
-              <span class="tw-value">{{this.player.sector_id}}</span>
-            </span>
-            <span class="tw-status-item">
-              <span class="tw-label">Turns:</span>
-              <span class="tw-value">{{this.player.turns_remaining}}</span>
-            </span>
-          </div>
-        {{/if}}
-      </div>
+      {{#if this.error}}
+        <div class="tw-error-banner">{{this.error}}</div>
+      {{/if}}
 
-      <div class="tw-main">
-        {{#if this.player}}
-          <div class="tw-panel">
-            <div class="tw-panel-header">Welcome, {{this.player.username}}</div>
-            <div class="tw-panel-body">
-              <p>You are in sector {{this.player.sector_id}}.</p>
-              <p>Credits: {{this.player.credits}} | Turns remaining: {{this.player.turns_remaining}}</p>
-              <p class="tw-dim">Full sector view coming in Phase 3...</p>
-            </div>
+      {{#if this.player}}
+        <TwPlayerStatus @player={{this.player}} />
+
+        <div class="tw-main">
+          <div class="tw-content">
+            <TwSectorView @sector={{this.sector}} />
+            {{#if this.port}}
+              <TwPortPanel @port={{this.port}} />
+            {{/if}}
           </div>
-        {{else}}
-          <div class="tw-panel">
-            <div class="tw-panel-body">
-              <p>Contacting Stardock...</p>
-            </div>
+
+          <div class="tw-sidebar">
+            <TwShipStatus @ship={{this.ship}} />
           </div>
-        {{/if}}
-      </div>
+        </div>
+      {{else}}
+        <div class="tw-panel">
+          <div class="tw-panel-body">
+            <p>Contacting Stardock...</p>
+          </div>
+        </div>
+      {{/if}}
     </div>
   </template>
 }

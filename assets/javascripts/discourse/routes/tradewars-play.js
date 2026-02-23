@@ -5,7 +5,7 @@ export default class TradewarsPlayRoute extends DiscourseRoute {
   @service tradewars;
 
   async model() {
-    await this.tradewars.loadPlayer();
+    await this.tradewars.loadAll();
     return { player: this.tradewars.player };
   }
 }
