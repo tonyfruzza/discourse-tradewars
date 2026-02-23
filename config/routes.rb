@@ -10,6 +10,9 @@ DiscourseTradewars::Engine.routes.draw do
   # Public stats routes (no auth required)
   get "/stats/rankings" => "stats#rankings"
   get "/stats/universe" => "stats#stats"
+
+  # Internal tick callback (called by game service after daily tick)
+  post "/internal/tick-complete" => "tick#complete"
 end
 
 Discourse::Application.routes.draw do
