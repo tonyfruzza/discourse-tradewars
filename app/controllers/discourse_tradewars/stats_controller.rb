@@ -5,6 +5,7 @@ module ::DiscourseTradewars
     requires_plugin PLUGIN_NAME
     skip_before_action :check_xhr
     skip_before_action :ensure_logged_in
+    skip_before_action :redirect_to_login_if_required
 
     def rankings
       service_url = SiteSetting.tradewars_game_service_url
