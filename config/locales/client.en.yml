@@ -1,0 +1,13 @@
+en:
+  js:
+    tradewars:
+      title: "TradeWars"
+      sidebar_label: "TradeWars"
+      play: "Play"
+      stats: "Stats"
+      guide: "Guide"
+      loading: "Contacting Stardock..."
+      credits: "Credits"
+      turns: "Turns"
+      sector: "Sector"
+      alignment: "Alignment"

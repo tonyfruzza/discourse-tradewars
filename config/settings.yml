@@ -1,0 +1,20 @@
+plugins:
+  tradewars_enabled:
+    default: true
+    client: true
+  tradewars_game_service_url:
+    default: "http://discourse-tradewars-api:8000"
+  tradewars_jwt_secret:
+    default: ""
+    secret: true
+  tradewars_turns_per_day:
+    default: 300
+    client: true
+  tradewars_npc_traders_enabled:
+    default: false
+    client: true
+  tradewars_announcement_topic_id:
+    default: ""
+  tradewars_digest_enabled:
+    default: true
+    client: true

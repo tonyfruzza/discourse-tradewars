@@ -1,0 +1,114 @@
+.tw-game-layout {
+  font-family: "Courier New", Courier, monospace;
+  background-color: #0a0a2a;
+  color: #00ff41;
+  min-height: 70vh;
+  padding: 1rem;
+  border-radius: 4px;
+
+  .tw-header {
+    border-bottom: 1px solid #00ff41;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .tw-title {
+    color: #00ff41;
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .tw-status-bar {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+  }
+
+  .tw-status-item {
+    .tw-label {
+      color: #888;
+    }
+    .tw-value {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+  }
+
+  .tw-main {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .tw-panel {
+    border: 1px solid #00ff41;
+    flex: 1;
+    min-width: 280px;
+
+    .tw-panel-header {
+      background-color: #001a00;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid #00ff41;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .tw-panel-body {
+      padding: 0.75rem;
+      line-height: 1.6;
+    }
+  }
+
+  .tw-dim {
+    color: #666;
+    font-style: italic;
+  }
+
+  a, .tw-link {
+    color: #00ccff;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      padding: 0.4rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #1a3a1a;
+    }
+
+    th {
+      color: #888;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+// Responsive: single column on mobile
+@media (max-width: 768px) {
+  .tw-game-layout {
+    .tw-main {
+      flex-direction: column;
+    }
+
+    .tw-status-bar {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+}

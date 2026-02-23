@@ -1,0 +1,9 @@
+en:
+  site_settings:
+    tradewars_enabled: "Enable the TradeWars game plugin"
+    tradewars_game_service_url: "Internal URL of the TradeWars game service"
+    tradewars_jwt_secret: "Shared JWT secret for authenticating with the game service"
+    tradewars_turns_per_day: "Number of turns each player receives per day"
+    tradewars_npc_traders_enabled: "Enable NPC traders in the galaxy"
+    tradewars_announcement_topic_id: "Topic ID for posting universe news"
+    tradewars_digest_enabled: "Enable daily email digest for opted-in players"
