@@ -4,6 +4,7 @@ module ::DiscourseTradewars
   class StatsController < ::ApplicationController
     requires_plugin PLUGIN_NAME
     skip_before_action :check_xhr
+    skip_before_action :ensure_logged_in
 
     def rankings
       service_url = SiteSetting.tradewars_game_service_url
